@@ -6,4 +6,6 @@ Distinct visual direction: cobalt ink, warm white, small rectangular symbol tile
 
 Progressive reading: short result and usable design desk first, full protocol/source/limits under disclosures. Personal note editor Save/Cancel/persist/export; exact scientific fields read-only. The separate editor intentionally omits generic fullpageWYSIWYG; do not claim full generic UI-skill conformance. All saved data independently joined to first/fresh scientific records and truth-table pair scoring. No sourcePDForprivatecontactredistribution.
 
-Required before complete: native controls/poolIDs/policy/manualdesign/matrixpair/editor/export/failureRetry/phone320/tablet800/dark/focus; runtime projection independent; six original seals unchanged; safe separate public history; successful exact-headCI/Pages; actual artifact+committed+hosted body checks; hosted native smoke; honest first PSI result/manual QA gaps. No outreach.
+Original acceptance checklist: native controls/poolIDs/policy/manualdesign/matrixpair/editor/export/failureRetry/phone320/tablet800/dark/focus; runtime projection independent; six original seals unchanged; safe separate public history; successful exact-headCI/Pages; actual artifact+committed+hosted body checks; hosted native smoke; honest first PSI result/manual QA gaps. No outreach.
+
+Application and release complete; QA.md records observed checks and manual gaps. The original six scientific seals and both saved collections remain unchanged.

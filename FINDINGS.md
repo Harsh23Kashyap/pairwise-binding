@@ -1,6 +1,6 @@
 # Pairwise: mean overlap versus the worst pair
 
-Completed exhaustive authored finite-pool diagnostic, independently checked and repeated. Interactive review bench implemented; native checks and their limits are recorded in QA.md. Not a new molecular-computing algorithm or a physical validation.
+Completed exhaustive authored finite-pool diagnostic, independently checked and repeated. Interactive review bench implemented and published; native checks and their limits are recorded in QA.md. Not a new molecular-computing algorithm or a physical validation.
 
 ## Result that survives the strong control
 
