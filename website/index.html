@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="color-scheme" content="light dark" />
+    <meta
+      name="description"
+      content="Inspect mean-overlap and worst-pair trade-offs in exact finite binding codebooks. A small design-review study related to equilibrium molecular computing."
+    />
+    <title>Pairwise — look beyond the average</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="app.js" defer></script>
+  </head>
+  <body>
+    <a class="skip" href="#bench">Skip to the binding bench</a>
+    <header>
+      <a href="#" class="brand"><span aria-hidden="true">▥</span> PAIRWISE</a>
+      <nav aria-label="Main navigation">
+        <a href="#bench">Binding bench</a><a href="#evidence">Evidence</a
+        ><a href="https://github.com/Harsh23Kashyap/pairwise-binding"
+          >Repository ↗</a
+        ><button id="theme" aria-label="Switch to dark appearance">◐</button>
+      </nav>
+    </header>
+    <main>
+      <section class="hero">
+        <p class="kicker">MOLECULAR COMPUTING / A FINITE DESIGN STUDY</p>
+        <h1>Look beyond<br />the average.</h1>
+        <div class="hero-bottom">
+          <p>
+            A low average overlap can still hide a troublesome pair of binding
+            strings. Inspect the pair before choosing the design.
+          </p>
+          <div class="finding">
+            <strong>3 / 24</strong
+            ><span
+              >pools lower their worst overlap under minimax selection.<br />All
+              three pay a higher average.</span
+            >
+          </div>
+        </div>
+        <a class="jump" href="#bench"
+          >Compare the actual strings <span aria-hidden="true">↘</span></a
+        >
+      </section>
+      <section id="bench" tabindex="-1" aria-labelledby="bench-title">
+        <div class="section-title">
+          <div>
+            <p class="kicker">01 / BINDING BENCH</p>
+            <h2 id="bench-title">Choose the trade-off.</h2>
+          </div>
+          <button id="reset">Reset example ↺</button>
+        </div>
+        <p class="scope">
+          P10 is a posthoc illustration of a trade-off. The 24 seeded pools are
+          authored examples, not natural or independent validation datasets.
+          This reviews an aligned-symbol overlap model, not physical assembly
+          yield.
+        </p>
+        <div id="loading" role="status">
+          Loading the independently checked codebooks…
+        </div>
+        <div id="failure" hidden role="alert">
+          Evidence unavailable. The design bench and export are hidden.
+          <button id="retry">Retry evidence</button>
+        </div>
+        <div id="loaded" hidden>
+          <div class="selectors">
+            <label>Candidate pool<select id="pool"></select></label>
+            <div>
+              <p class="control-label">Selection objective</p>
+              <div id="policies" class="policy-row"></div>
+            </div>
+          </div>
+          <div class="scoreboard" id="scores" aria-live="polite"></div>
+          <div class="workbench">
+            <div class="matrix-side">
+              <div class="subheading">
+                <h3>Every pair, visible.</h3>
+                <p id="matrix-caption"></p>
+              </div>
+              <div id="matrix"></div>
+              <p class="small">
+                Numbers count matching positions out of 4. Click a pair to
+                inspect its aligned symbols. Self-pairs are excluded from both
+                objectives.
+              </p>
+            </div>
+            <div class="pair-side">
+              <div class="subheading">
+                <h3 id="pair-title">Inspect a pair</h3>
+                <p id="pair-description"></p>
+              </div>
+              <div id="alignment"></div>
+              <div class="replay">
+                <button id="next">Next position</button
+                ><button id="play">Replay pair</button
+                ><button id="stop" disabled>Stop</button>
+              </div>
+              <p id="motion-status" class="small" role="status">
+                Static alignment
+              </p>
+              <div id="comparison" class="comparison"></div>
+            </div>
+          </div>
+          <details class="design-drawer">
+            <summary>Inspect all 210 feasible designs in this pool</summary>
+            <div class="drawer-inner">
+              <label for="design">Saved design</label
+              ><select id="design"></select>
+              <p class="small">
+                Selecting a design is inspection, not a new run. The colored
+                markers show the three frozen objective selections. All points
+                and counts come from saved enumeration.
+              </p>
+              <div id="pareto"></div>
+            </div>
+          </details>
+          <div class="memo">
+            <div>
+              <p class="kicker">DESIGN REVIEW</p>
+              <h3>Take the evidence with you.</h3>
+              <p>
+                Export this codebook, its complete overlap matrix, selected
+                pair, objectives and your review note. Scientific values remain
+                tied to the frozen study.
+              </p>
+            </div>
+            <div>
+              <button id="edit">Add a review note</button>
+              <div id="editor" hidden>
+                <label for="note">Personal review note</label
+                ><textarea id="note" rows="4" maxlength="4000"></textarea>
+                <div class="replay">
+                  <button id="save">Save note</button
+                  ><button id="cancel">Cancel</button>
+                </div>
+              </div>
+              <p id="note-preview">No saved note.</p>
+              <button id="export" class="solid">Export design review ↓</button>
+              <p id="note-status" role="status" class="small"></p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section id="evidence">
+        <p class="kicker">02 / THE RESULT, WITH ITS CONTROL</p>
+        <h2>Most apparent gains<br />were a tie-break.</h2>
+        <p class="evidence-intro">
+          Against a simple mean-only tie-break, minimax lowers the worst overlap
+          in 11 pools. A stronger control already chooses the best worst pair
+          among average-optimal designs. That leaves
+          <strong>3 genuine objective trade-offs</strong>, each with an average
+          cost.
+        </p>
+        <div
+          class="bars"
+          role="img"
+          aria-label="Worst-overlap reductions: 11 of 24 against mean-only lexicographic ties, 3 of 24 against the strong mean-first control."
+        >
+          <div>
+            <span>Mean-only control</span>
+            <div class="track"><i style="width: 45.833333%"></i></div>
+            <strong>11 / 24</strong>
+          </div>
+          <div>
+            <span>Strong mean-first control</span>
+            <div class="track"><i style="width: 12.5%"></i></div>
+            <strong>3 / 24</strong>
+          </div>
+        </div>
+        <p class="scope">
+          Minimax is ordinary maximum-minimum Hamming-distance design. It cannot
+          worsen its own exact objective by construction. This study measures
+          the cost on the average; it does not introduce a new optimizer or show
+          improved molecular computation.
+        </p>
+        <details>
+          <summary>Read the complete finite-study result</summary>
+          <div class="details">
+            <p>
+              Alphabet sizes 2 and 3; strings of length 4; choose 4 or 6 from 10
+              candidates; six seeded pools for each setting. Every pool has 210
+              feasible designs, giving 5,040 designs in total. Pools can
+              overlap. No population confidence interval or significance claim.
+            </p>
+            <div id="results-table"></div>
+            <p>
+              Primary exact mean worst-fraction reduction across all pools: 1/32
+              (3.125 percentage points). Mean average-overlap increase: 1/288
+              (about 0.347 percentage points). All 5,040 designs satisfy the
+              unrestricted minimum-mean bound; a finite candidate pool may not
+              attain it.
+            </p>
+            <p>
+              The primary controls tie-break in this order: mean-first (pair
+              sum, worst pair, indices); minimax (worst pair, pair sum,
+              indices). The secondary mean-only control uses (pair sum,
+              indices). These are exhaustive finite objective controls, not the
+              authors’ actual annealed output designs.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            How this extends the overlap model—and where it stops
+          </summary>
+          <div class="details">
+            <p>
+              Crawley, Zhu and Brenner study equilibrium molecular computing
+              using a lock/key model, mean off-target overlap and constraints on
+              Hamiltonian-path yield. This bench takes the aligned overlap
+              submodel and adds a worst-pair design review: actual strings, all
+              pair matches, the mean/worst frontier and a source-bound export.
+            </p>
+            <p>
+              It does not reproduce the original 50-edge annealing,
+              transfer-matrix concentration optimization, phase diagram, HPP
+              yields, DNA binding, magnetic experiments or kinetics. A higher
+              worst-pair gap need not improve equilibrium assembly. Changing the
+              objective is a design preference, not a correction of the paper’s
+              objective.
+            </p>
+            <p>
+              For equal-length strings, minimizing maximum overlap is equivalent
+              to maximizing minimum Hamming distance. This is a standard
+              code-design objective. No new algorithm, physical validation,
+              author endorsement or advising availability is implied.
+            </p>
+          </div>
+        </details>
+        <details>
+          <summary>
+            Source, frozen protocol and independent reproduction
+          </summary>
+          <div class="details">
+            <p>
+              Erin Crawley, Qian-Ze Zhu and Michael P. Brenner,
+              <em
+                >Fundamental Scaling Constraints for Equilibrium Molecular
+                Computing</em
+              >. This study binds to arXiv 2509.20526v1 (2025), fully read
+              through all 19 physical pages including the supplement. The 2026
+              publisher record was read for metadata and abstract only; the
+              final version is not assumed identical.
+            </p>
+            <p>
+              <a href="https://arxiv.org/abs/2509.20526v1"
+                >Pinned preprint ↗</a
+              >
+              ·
+              <a href="https://journals.aps.org/pre/abstract/10.1103/x9sw-h1rh"
+                >Publisher record ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/RosellaZ/equilibrium-molecular-computing"
+                >Author code ↗</a
+              >
+            </p>
+            <p>
+              The mean bound uses Eq. 11 / S35. Pair scoring follows direct
+              matching (S27–S28 / S32). The pinned author Fig. 3 notebook’s
+              source cells, README and MIT license were read; the whole
+              repository was not read or executed. No author code or source PDFs
+              are redistributed.
+            </p>
+            <p>
+              Protocol freeze <code>2568870</code> preceded any scoring. First
+              results were preserved before an unchanged fresh enumeration. Both
+              scientific JSON files are byte-identical. An independent checker
+              recomputes all matrices with 524,160 integer symbol comparisons,
+              verifies pair sums with column counts, all selections, frontiers,
+              bounds and exact aggregate fractions.
+            </p>
+            <p>
+              <a
+                href="https://github.com/Harsh23Kashyap/pairwise-binding/blob/main/PROTOCOL.md"
+                >Protocol ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/Harsh23Kashyap/pairwise-binding/blob/main/FINDINGS.md"
+                >Findings ↗</a
+              >
+              ·
+              <a
+                href="https://github.com/Harsh23Kashyap/pairwise-binding/tree/main/results"
+                >First & fresh evidence ↗</a
+              >
+            </p>
+          </div>
+        </details>
+      </section>
+    </main>
+    <footer>
+      <span>Harsh Kashyap / Pairwise</span
+      ><a href="https://github.com/Harsh23Kashyap/pairwise-binding"
+        >Reproduce the study ↗</a
+      ><a href="#">Back to top ↑</a>
+    </footer>
+  </body>
+</html>

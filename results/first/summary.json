@@ -1,0 +1,25 @@
+{
+  "pools": 24,
+  "feasible_designs": 5040,
+  "source_bound_failures": 0,
+  "mean_only": {
+    "worst_fraction_mean_reduction": "11/96",
+    "mean_fraction_mean_increase": "1/288",
+    "lower_worst": 11,
+    "equal_worst": 13,
+    "higher_worst": 0,
+    "lower_mean": 0,
+    "equal_mean": 21,
+    "higher_mean": 3
+  },
+  "mean_control": {
+    "worst_fraction_mean_reduction": "1/32",
+    "mean_fraction_mean_increase": "1/288",
+    "lower_worst": 3,
+    "equal_worst": 21,
+    "higher_worst": 0,
+    "lower_mean": 0,
+    "equal_mean": 21,
+    "higher_mean": 3
+  }
+}

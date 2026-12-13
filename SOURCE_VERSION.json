@@ -1,0 +1,17 @@
+{
+  "title": "Fundamental Scaling Constraints for Equilibrium Molecular Computing",
+  "authors": [
+    "Erin Crawley",
+    "Qian-Ze Zhu",
+    "Michael P. Brenner"
+  ],
+  "version": "arXiv2509.20526v1",
+  "url": "https://arxiv.org/abs/2509.20526v1",
+  "pdf_sha256": "c406d6103ee731b067e65bf0fc1cc360023ee10fba1098a3ee306e83e7e6ee77",
+  "read_physical_pages": 19,
+  "model": "Aligned equal-symbol overlap;Eq11/S27/S28/S32/S35",
+  "publisher_final_fully_read": false,
+  "author_confirmed_improvement": false,
+  "upstream_commit": "936af2463a34467f7670059728fbbd1f86398175",
+  "upstream_read_scope": "README complete;Fig3 notebook13cells/211sourceLFcomplete;MIT license complete;no whole-repo read/authorrun"
+}
