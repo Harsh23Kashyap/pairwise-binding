@@ -22,6 +22,25 @@ const ratio = (s) =>
       .map(Number)
       .reduce((a, b) => a / b),
   percent = (s) => (ratio(s) * 100).toFixed(1) + "%";
+const tabValues = new Map();
+const storage = {
+  get(key) {
+    try {
+      return localStorage.getItem(key) ?? tabValues.get(key) ?? null;
+    } catch {
+      return tabValues.get(key) ?? null;
+    }
+  },
+  set(key, value) {
+    tabValues.set(key, value);
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch {
+      return false;
+    }
+  },
+};
 function current() {
   const c = evidence.cases[state.pool],
     index = state.design === null ? c.selections[state.policy] : state.design,
@@ -72,10 +91,11 @@ function plot() {
   }
   const selected = c.designs[index];
   $("pareto").innerHTML =
-    `<div class="scatter"><svg viewBox="0 0 850 350" role="img" aria-label="All unique mean/worst overlap points for ${c.id}; frontier ${c.frontier.map((p) => "pair sum " + p[0] + " worst " + p[1]).join("; ")}; current design mean ${selected.mean_fraction}, worst ${selected.worst_fraction}"><path d="M75 35V275H760" fill="none" stroke="var(--line)"/>${[0, 0.25, 0.5, 0.75, 1].map((t) => `<text x="${x(t * den)}" y="300" text-anchor="middle" fill="var(--muted)" font-size="16">${t}</text><text x="60" y="${y(t * 4) + 5}" text-anchor="end" fill="var(--muted)" font-size="16">${t}</text>`).join("")}<polyline points="${frontier}" fill="none" stroke="var(--accent)" stroke-width="2"/>${dots}<path d="M${x(selected.pair_sum) - 9} ${y(selected.worst) - 9}l18 18m-18 0l18-18" stroke="var(--ink)" stroke-width="2"/><text x="405" y="335" text-anchor="middle" fill="var(--muted)" font-size="17">Mean overlap fraction →</text><text x="75" y="20" fill="var(--muted)" font-size="17">Worst pair fraction ↑</text></svg><p>Lower and left is better. Cobalt line: nondominated frontier. Cobalt rings: mean controls; rust ring: minimax. Cross: inspected design. Coincident designs can share a marker. Each point may represent multiple codebooks; select a design above for exact values.</p></div>`;
+    `<div class="scatter"><div class="scatter-scroll" role="region" tabindex="0" aria-label="Mean and worst overlap frontier; scroll to inspect the full chart"><svg viewBox="0 0 850 350" role="img" aria-label="All unique mean/worst overlap points for ${c.id}; frontier ${c.frontier.map((p) => "pair sum " + p[0] + " worst " + p[1]).join("; ")}; current design mean ${selected.mean_fraction}, worst ${selected.worst_fraction}"><path d="M75 35V275H760" fill="none" stroke="var(--line)"/>${[0, 0.25, 0.5, 0.75, 1].map((t) => `<text x="${x(t * den)}" y="300" text-anchor="middle" fill="var(--muted)" font-size="16">${t}</text><text x="60" y="${y(t * 4) + 5}" text-anchor="end" fill="var(--muted)" font-size="16">${t}</text>`).join("")}<polyline points="${frontier}" fill="none" stroke="var(--accent)" stroke-width="2"/>${dots}<path d="M${x(selected.pair_sum) - 9} ${y(selected.worst) - 9}l18 18m-18 0l18-18" stroke="var(--ink)" stroke-width="2"/><text x="405" y="335" text-anchor="middle" fill="var(--muted)" font-size="17">Mean overlap fraction →</text><text x="75" y="20" fill="var(--muted)" font-size="17">Worst pair fraction ↑</text></svg></div><p>Lower and left is better. Cobalt line: nondominated frontier. Cobalt rings: mean controls; rust ring: minimax. Cross: inspected design. Coincident designs can share a marker. Each point may represent multiple codebooks; select a design above for exact values.</p></div>`;
 }
 function draw() {
   if (!evidence) return;
+  const focusedPair = document.activeElement?.dataset?.pair;
   const { c, d, index } = current();
   $("pool").value = state.pool;
   document
@@ -111,7 +131,7 @@ function draw() {
   $("matrix-caption").textContent =
     `${c.id} · ${c.alphabet} symbols · ${c.select} selected strings · ${state.design === null ? names[state.policy] : "Inspected design " + (index + 1)}`;
   $("matrix").innerHTML =
-    `<table class="matrix"><caption class="small">Off-target aligned overlap matrix</caption><thead><tr><th scope="col">Pair</th>${d.indices.map((_, i) => `<th scope="col">S${i + 1}</th>`).join("")}</tr></thead><tbody>${d.matrix.map((row, i) => `<tr><th scope="row">S${i + 1}</th>${row.map((v, j) => (i === j ? '<td class="diagonal">—</td>' : `<td><button data-pair="${i},${j}" aria-label="Inspect string ${i + 1} and string ${j + 1}: ${v} matching positions" aria-pressed="${state.pair[0] === Math.min(i, j) && state.pair[1] === Math.max(i, j)}">${v}</button></td>`)).join("")}</tr>`).join("")}</tbody></table>`;
+    `<table class="matrix"><caption class="small">Overlap counts</caption><thead><tr><th scope="col">Pair</th>${d.indices.map((_, i) => `<th scope="col">S${i + 1}</th>`).join("")}</tr></thead><tbody>${d.matrix.map((row, i) => `<tr><th scope="row">S${i + 1}</th>${row.map((v, j) => (i === j ? '<td class="diagonal">—</td>' : `<td><button data-pair="${i},${j}" aria-label="Inspect string ${i + 1} and string ${j + 1}: ${v} matching positions" aria-pressed="${state.pair[0] === Math.min(i, j) && state.pair[1] === Math.max(i, j)}">${v}</button></td>`)).join("")}</tr>`).join("")}</tbody></table>`;
   document.querySelectorAll("[data-pair]").forEach(
     (b) =>
       (b.onclick = () => {
@@ -128,7 +148,7 @@ function draw() {
   const a = c.designs[c.selections.mean_control],
     b = c.designs[c.selections.minimax];
   $("comparison").innerHTML =
-    `<strong>Mean-first → minimax</strong><p>Worst: ${a.worst_fraction} → ${b.worst_fraction}<br>Average: ${a.mean_fraction} → ${b.mean_fraction}</p><p>${a.worst === b.worst ? "The two objectives agree on worst-pair quality in this pool." : "Lower worst overlap costs a higher average in this pool."} The exact optimizer guarantees its own objective; this is a trade-off, not a general accuracy gain.</p>`;
+    `<strong>Mean-first → minimax</strong><p>Worst: ${a.worst_fraction} → ${b.worst_fraction}<br>Average: ${a.mean_fraction} → ${b.mean_fraction}</p><p>${a.worst === b.worst ? "Both selections have the same worst overlap in this pool." : "Lower worst overlap costs a higher average in this pool."} These are exact optima for different objectives. The comparison shows the trade-off within this pool, not a general accuracy gain.</p>`;
   if (renderedPool !== c.id) {
     $("design").innerHTML = c.designs
       .map(
@@ -145,21 +165,31 @@ function draw() {
   }
   $("design").value = index;
   plot();
+  if (focusedPair !== undefined)
+    document
+      .querySelector(`[data-pair="${focusedPair}"]`)
+      ?.focus({ preventScroll: true });
 }
 function stop(message = "Static alignment") {
   if (timer) clearInterval(timer);
   timer = null;
-  $("play").disabled = false;
+  $("play").disabled = !evidence;
+  $("play").hidden = matchMedia("(prefers-reduced-motion: reduce)").matches;
   $("stop").disabled = true;
   $("motion-status").textContent = message;
 }
 function next() {
+  if (!evidence) return;
   state.position = (state.position + 1) % 4;
   pairView();
   $("motion-status").textContent = `Position ${state.position + 1} highlighted`;
 }
 async function load() {
+  stop("Loading saved designs");
+  availability(false);
   evidence = null;
+  renderedPool = null;
+  $("results-table").replaceChildren();
   $("loading").hidden = false;
   $("failure").hidden = true;
   $("loaded").hidden = true;
@@ -212,7 +242,13 @@ async function load() {
       "</tbody></table>";
     selectDesign();
     $("loaded").hidden = false;
+    availability(true);
+    stop();
   } catch (e) {
+    evidence = null;
+    availability(false);
+    stop("Saved designs unavailable");
+    $("results-table").replaceChildren();
     $("failure").hidden = false;
   } finally {
     $("loading").hidden = true;
@@ -247,6 +283,7 @@ $("next").onclick = () => {
 };
 $("play").onclick = () => {
   stop();
+  if (!evidence) return;
   if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
     $("motion-status").textContent = "Reduced motion: use Next position.";
     return;
@@ -274,31 +311,34 @@ new IntersectionObserver(
 matchMedia("(prefers-reduced-motion: reduce)").addEventListener(
   "change",
   (e) => {
-    if (e.matches) stop("Reduced motion: use Next position.");
+    stop(e.matches ? "Reduced motion: use Next position." : "Static alignment");
   },
 );
 try {
-  note = localStorage.getItem("pairwise-note") || "";
+  note = storage.get("pairwise-note") || "";
 } catch {}
 function preview() {
   $("note-preview").textContent = note || "No saved note.";
 }
 preview();
 $("edit").onclick = () => {
+  stop();
   $("note").value = note;
   $("editor").hidden = false;
   $("edit").hidden = true;
   $("note").focus();
 };
 $("cancel").onclick = () => {
+  stop();
   $("editor").hidden = true;
   $("edit").hidden = false;
   $("edit").focus();
 };
 $("save").onclick = () => {
+  stop();
   note = $("note").value;
   try {
-    localStorage.setItem("pairwise-note", note);
+    if (!storage.set("pairwise-note", note)) throw Error("Storage unavailable");
     $("note-status").textContent = "Note saved in this browser.";
   } catch {
     $("note-status").textContent =
@@ -308,6 +348,7 @@ $("save").onclick = () => {
   $("cancel").click();
 };
 $("export").onclick = () => {
+  stop();
   if (!evidence) return;
   const { c, d, index, strings } = current(),
     receipt = {
@@ -345,13 +386,40 @@ $("export").onclick = () => {
   a.click();
   setTimeout(() => URL.revokeObjectURL(url), 2000);
   $("note-status").textContent =
-    "Design review exported. Check your downloads.";
+    "Your browser should download a JSON file with this design and your saved note.";
 };
-$("theme").onclick = () => {
-  const dark = document.body.classList.toggle("dark");
+function preferences() {
+  const dark = storage.get("pairwise-theme") === "dark";
+  const large = storage.get("pairwise-font") === "large";
+  document.body.classList.toggle("dark", dark);
+  document.body.classList.toggle("larger", large);
   $("theme").setAttribute(
     "aria-label",
     `Switch to ${dark ? "light" : "dark"} appearance`,
   );
+  $("theme").setAttribute("aria-pressed", String(dark));
+  $("font").textContent = large ? "Standard text" : "Larger text";
+  $("font").setAttribute("aria-pressed", String(large));
+}
+$("theme").onclick = () => {
+  storage.set(
+    "pairwise-theme",
+    document.body.classList.contains("dark") ? "light" : "dark",
+  );
+  preferences();
 };
+$("font").onclick = () => {
+  storage.set(
+    "pairwise-font",
+    document.body.classList.contains("larger") ? "standard" : "large",
+  );
+  preferences();
+};
+function availability(ready) {
+  for (const control of document.querySelectorAll(
+    "#loaded button,#loaded select,#loaded textarea,#reset",
+  ))
+    control.disabled = !ready;
+}
+preferences();
 load();

@@ -723,3 +723,135 @@ footer {
     animation: none !important;
   }
 }
+
+button {
+  min-width: 44px;
+}
+#matrix,
+#results-table,
+.scatter-scroll {
+  overflow: auto;
+}
+.matrix {
+  min-width: 340px;
+}
+.matrix button {
+  min-width: 44px;
+  min-height: 44px;
+}
+.scatter-scroll svg {
+  width: 100%;
+  min-width: 760px;
+  max-width: none;
+}
+.scope,
+.small,
+.kicker,
+.finding span,
+.selectors label,
+.control-label,
+.drawer-inner > label,
+.score p,
+.score span,
+.subheading p,
+.matrix th,
+.alignment .label,
+.position,
+.strings-label,
+.scatter p,
+.memo p,
+.memo .kicker,
+.memo label,
+.bars > div,
+.details table,
+footer,
+button,
+select {
+  font-size: 14px;
+}
+.scoreboard {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.score {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.larger {
+  font-size: 19.2px;
+}
+.larger .scope,
+.larger .small,
+.larger .kicker,
+.larger .finding span,
+.larger label,
+.larger .control-label,
+.larger .score p,
+.larger .score span,
+.larger .subheading p,
+.larger .matrix th,
+.larger .alignment .label,
+.larger .position,
+.larger .strings-label,
+.larger .scatter p,
+.larger .memo p,
+.larger .memo .kicker,
+.larger .memo label,
+.larger .bars > div,
+.larger .details,
+.larger table,
+.larger footer,
+.larger button,
+.larger select {
+  font-size: 1.05rem;
+}
+.larger textarea {
+  font-size: 1.2rem;
+}
+.larger .scatter-scroll svg {
+  min-width: 912px;
+}
+.larger .matrix {
+  min-width: 408px;
+}
+@media (max-width: 1000px) {
+  header {
+    flex-direction: column;
+    align-items: start;
+  }
+  nav {
+    flex-wrap: wrap;
+  }
+  .hero-bottom,
+  .workbench {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .finding {
+    border-left: 0;
+    border-top: 1px solid var(--line);
+    padding: 24px 0 0;
+  }
+}
+@media (max-width: 650px) {
+  .scoreboard {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .score:nth-child(2) {
+    border-right: 0;
+  }
+  .score:last-child {
+    grid-column: 1 / -1;
+    border-top: 1px solid var(--line);
+  }
+  .section-title {
+    flex-direction: column;
+  }
+  .section-title > button {
+    max-width: none;
+  }
+}
+
+.matrix caption {
+  text-align: left;
+  padding-bottom: 12px;
+}

@@ -9,6 +9,7 @@
       content="Inspect mean-overlap and worst-pair trade-offs in exact finite binding codebooks. A small design-review study related to equilibrium molecular computing."
     />
     <title>Pairwise — look beyond the average</title>
+    <link rel="icon" href="data:," />
     <link rel="stylesheet" href="style.css" />
     <script src="app.js" defer></script>
   </head>
@@ -20,7 +21,8 @@
         <a href="#bench">Binding bench</a><a href="#evidence">Evidence</a
         ><a href="https://github.com/Harsh23Kashyap/pairwise-binding"
           >Repository ↗</a
-        ><button id="theme" aria-label="Switch to dark appearance">◐</button>
+        ><button id="theme" aria-label="Switch to dark appearance">◐</button
+        ><button id="font" aria-pressed="false">Larger text</button>
       </nav>
     </header>
     <main>
@@ -35,8 +37,8 @@
           <div class="finding">
             <strong>3 / 24</strong
             ><span
-              >pools lower their worst overlap under minimax selection.<br />All
-              three pay a higher average.</span
+              >pools have lower worst overlap with minimax than with the strong
+              mean-first control.<br />All three have a higher average.</span
             >
           </div>
         </div>
@@ -53,17 +55,17 @@
           <button id="reset">Reset example ↺</button>
         </div>
         <p class="scope">
-          P10 is a posthoc illustration of a trade-off. The 24 seeded pools are
-          authored examples, not natural or independent validation datasets.
-          This reviews an aligned-symbol overlap model, not physical assembly
-          yield.
+          P10 was chosen after the results to show a trade-off. The 24 seeded
+          pools are constructed examples, not natural or independent validation
+          datasets. The bench compares aligned symbols; it does not estimate
+          physical assembly yield.
         </p>
         <div id="loading" role="status">
           Loading the independently checked codebooks…
         </div>
         <div id="failure" hidden role="alert">
-          Evidence unavailable. The design bench and export are hidden.
-          <button id="retry">Retry evidence</button>
+          Saved designs could not be loaded. Try again to reopen the bench.
+          <button id="retry">Retry loading saved designs</button>
         </div>
         <div id="loaded" hidden>
           <div class="selectors">
@@ -77,14 +79,19 @@
           <div class="workbench">
             <div class="matrix-side">
               <div class="subheading">
-                <h3>Every pair, visible.</h3>
+                <h3>Compare every pair.</h3>
                 <p id="matrix-caption"></p>
               </div>
-              <div id="matrix"></div>
+              <div
+                id="matrix"
+                role="region"
+                tabindex="0"
+                aria-label="Complete overlap matrix and pair controls"
+              ></div>
               <p class="small">
-                Numbers count matching positions out of 4. Click a pair to
-                inspect its aligned symbols. Self-pairs are excluded from both
-                objectives.
+                Scroll across the matrix to see all strings. Numbers count
+                matching positions out of 4. Choose a pair to inspect its
+                aligned symbols. Self-pairs are excluded from both objectives.
               </p>
             </div>
             <div class="pair-side">
@@ -110,9 +117,10 @@
               <label for="design">Saved design</label
               ><select id="design"></select>
               <p class="small">
-                Selecting a design is inspection, not a new run. The colored
-                markers show the three frozen objective selections. All points
-                and counts come from saved enumeration.
+                The markers show designs selected by the three registered
+                objectives. The plot uses saved enumeration results; choosing a
+                design does not run a new search. Scroll the chart to inspect
+                its labels and points.
               </p>
               <div id="pareto"></div>
             </div>
@@ -120,17 +128,18 @@
           <div class="memo">
             <div>
               <p class="kicker">DESIGN REVIEW</p>
-              <h3>Take the evidence with you.</h3>
+              <h3>Export the selected design.</h3>
               <p>
                 Export this codebook, its complete overlap matrix, selected
-                pair, objectives and your review note. Scientific values remain
-                tied to the frozen study.
+                pair, objectives and your review note. The values come from the
+                saved study. Your saved note applies across this project;
+                unsaved edits are excluded from exports.
               </p>
             </div>
             <div>
               <button id="edit">Add a review note</button>
               <div id="editor" hidden>
-                <label for="note">Personal review note</label
+                <label for="note">Project review note</label
                 ><textarea id="note" rows="4" maxlength="4000"></textarea>
                 <div class="replay">
                   <button id="save">Save note</button
@@ -151,8 +160,8 @@
           Against a simple mean-only tie-break, minimax lowers the worst overlap
           in 11 pools. A stronger control already chooses the best worst pair
           among average-optimal designs. That leaves
-          <strong>3 genuine objective trade-offs</strong>, each with an average
-          cost.
+          <strong>3 pools with a trade-off</strong>: lower worst overlap, with a
+          higher average in all three.
         </p>
         <div
           class="bars"
@@ -185,7 +194,12 @@
               feasible designs, giving 5,040 designs in total. Pools can
               overlap. No population confidence interval or significance claim.
             </p>
-            <div id="results-table"></div>
+            <div
+              id="results-table"
+              role="region"
+              tabindex="0"
+              aria-label="All three primary trade-offs"
+            ></div>
             <p>
               Primary exact mean worst-fraction reduction across all pools: 1/32
               (3.125 percentage points). Mean average-overlap increase: 1/288
@@ -203,16 +217,15 @@
           </div>
         </details>
         <details>
-          <summary>
-            How this extends the overlap model—and where it stops
-          </summary>
+          <summary>What the overlap model covers</summary>
           <div class="details">
             <p>
               Crawley, Zhu and Brenner study equilibrium molecular computing
               using a lock/key model, mean off-target overlap and constraints on
-              Hamiltonian-path yield. This bench takes the aligned overlap
-              submodel and adds a worst-pair design review: actual strings, all
-              pair matches, the mean/worst frontier and a source-bound export.
+              Hamiltonian-path yield. The bench compares codebooks from that
+              aligned-overlap submodel. You can inspect the strings, every pair
+              match and the mean/worst frontier, then export those values with a
+              note.
             </p>
             <p>
               It does not reproduce the original 50-edge annealing,
