@@ -395,10 +395,6 @@ function preferences() {
   const large = storage.get("pairwise-font") === "large";
   document.body.classList.toggle("dark", dark);
   document.body.classList.toggle("larger", large);
-  $("theme").setAttribute(
-    "aria-label",
-    `Switch to ${dark ? "light" : "dark"} appearance`,
-  );
   $("theme").setAttribute("aria-pressed", String(dark));
   $("font").textContent = large ? "Standard text" : "Larger text";
   $("font").setAttribute("aria-pressed", String(large));
